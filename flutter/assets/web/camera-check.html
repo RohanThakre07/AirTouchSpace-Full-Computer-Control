@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AirTouch — camera diagnostic</title>
+  <style>
+    body { background: #0a0a0a; color: #cbd5e1; font-family: ui-monospace, monospace; padding: 24px; line-height: 1.5; }
+    h1 { color: #67e8f9; font-size: 16px; margin-top: 0; }
+    .ok { color: #4ade80; }
+    .bad { color: #f87171; }
+    .warn { color: #facc15; }
+    pre { background: #050a14; padding: 12px; border-radius: 6px; white-space: pre-wrap; }
+    button { background: #06b6d4; color: #000; border: 0; padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-right: 8px; }
+    video { width: 480px; height: 360px; background: #000; border: 1px solid #1e293b; border-radius: 6px; display: block; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>AirTouch — camera diagnostic</h1>
+  <p>Run this from the same machine where the Flutter app lives, to verify the WebView engine can see your camera.</p>
+
+  <div>
+    <button id="probe">1. Probe (no permission yet)</button>
+    <button id="request">2. Request camera permission</button>
+    <button id="start">3. Start preview</button>
+    <button id="autorun">Run all (auto)</button>
+  </div>
+
+  <pre id="out">click a button…</pre>
+  <video id="vid" autoplay playsinline muted></video>
+
+  <script>
+    const out = document.getElementById('out');
+    const vid = document.getElementById('vid');
+    function log(line, cls) {
+      const t = new Date().toLocaleTimeString();
+      const span = cls ? `<span class="${cls}">${line}</span>` : line;
+      out.innerHTML += `\n[${t}] ${span}`;
+      // Also mirror to console so the Flutter host can capture it via
+      // onConsoleMessage (which prints to the app's stdout).
+      try { console.log('[CAMERA-CHECK] ' + line); } catch (_) {}
+    }
+    function clear() { out.innerHTML = ''; }
+
+    log('isSecureContext=' + window.isSecureContext + ', origin=' + location.origin + ', protocol=' + location.protocol);
+
+    function report(payload) {
+      try {
+        if (window.flutter_inappwebview && window.flutter_inappwebview.callHandler) {
+          window.flutter_inappwebview.callHandler('cameraResult', payload);
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    async function probe() {
+      log('--- PROBE ---');
+      log('navigator.mediaDevices = ' + !!navigator.mediaDevices);
+      if (!navigator.mediaDevices) { log('NOT AVAILABLE — WebView too old or insecure context', 'bad'); return false; }
+      log('enumerateDevices()...');
+      try {
+        const devs = await navigator.mediaDevices.enumerateDevices();
+        for (const d of devs) log(`  - ${d.kind}: ${d.label || '(no label — needs permission)'}`, d.kind === 'videoinput' ? 'ok' : '');
+        const cams = devs.filter(d => d.kind === 'videoinput');
+        log(`found ${cams.length} video input(s)`, cams.length ? 'ok' : 'bad');
+        return cams.length > 0;
+      } catch (e) { log('enumerateDevices failed: ' + e.message, 'bad'); return false; }
+    }
+
+    async function request() {
+      log('--- REQUEST ---');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        log('getUserMedia OK — ' + stream.getVideoTracks().length + ' video track(s)', 'ok');
+        const t = stream.getVideoTracks()[0];
+        log('  track: ' + (t.label || 'unknown'), 'ok');
+        stream.getTracks().forEach(t => t.stop());
+        return true;
+      } catch (e) {
+        log('getUserMedia FAILED: ' + e.name + ' — ' + e.message, 'bad');
+        if (e.name === 'NotAllowedError') log('  -> Permission denied. Open Settings → Privacy & security → Camera and allow desktop apps (airtouch_desktop.exe).', 'warn');
+        if (e.name === 'NotFoundError') log('  -> No camera device. Check Device Manager.', 'warn');
+        if (e.name === 'NotReadableError') log('  -> Camera is in use by another app. Close Zoom, Skype, browser tabs, etc.', 'warn');
+        if (e.name === 'SecurityError') log('  -> Origin not trusted. file:// should be a secure context in WebView2 — confirm isSecureContext above.', 'warn');
+        report({ phase: 'request', ok: false, name: e.name, message: e.message });
+        return false;
+      }
+    }
+
+    async function start() {
+      log('--- START PREVIEW ---');
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+        vid.srcObject = stream;
+        const track = stream.getVideoTracks()[0];
+        log('preview started — ' + (track && track.label ? track.label : 'unnamed device'), 'ok');
+        // Wait for first frame
+        await new Promise((resolve) => {
+          const onPlaying = () => { vid.removeEventListener('playing', onPlaying); resolve(); };
+          vid.addEventListener('playing', onPlaying);
+          setTimeout(resolve, 3000);
+        });
+        log(`video size = ${vid.videoWidth}x${vid.videoHeight}`, vid.videoWidth ? 'ok' : 'bad');
+        report({ phase: 'start', ok: true, label: track && track.label, width: vid.videoWidth, height: vid.videoHeight });
+        return true;
+      } catch (e) {
+        log('FAILED: ' + e.name + ' — ' + e.message, 'bad');
+        report({ phase: 'start', ok: false, name: e.name, message: e.message });
+        return false;
+      }
+    }
+
+    document.getElementById('probe').onclick = async () => { clear(); await probe(); };
+    document.getElementById('request').onclick = async () => { clear(); await request(); };
+    document.getElementById('start').onclick = async () => { clear(); await start(); };
+    document.getElementById('autorun').onclick = async () => {
+      clear();
+      const a = await probe();
+      const b = await request();
+      const c = await start();
+      log(a && b && c ? '\nAll checks PASSED — camera is working.' : '\nOne or more checks FAILED — see above.', a && b && c ? 'ok' : 'bad');
+    };
+
+    // Surface the result automatically so the host app can read the page
+    // even without user input.
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('autorun').click(), 300);
+    });
+  </script>
+</body>
+</html>

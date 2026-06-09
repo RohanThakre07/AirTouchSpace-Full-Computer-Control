@@ -1,0 +1,21 @@
+Resolving dependencies...
+Downloading packages...
+  matcher 0.12.19 (0.12.20 available)
+  meta 1.18.0 (1.18.3 available)
+  test_api 0.7.11 (0.7.12 available)
+  vector_math 2.2.0 (2.4.0 available)
+Got dependencies!
+4 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Building Windows application...                                 
+C:\Users\rohan\Downloads\airtouch-space\flutter\windows\flutter\ephemeral\.plugin_symlinks\flutter_inappwebview_windows\windows\types\web_resource_response.cpp(54,28): warning C4244: 'argument': conversion from '__int64' to 'int', possible loss of data [C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj]
+C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\packages\Microsoft.Web.WebView2\build\native\include\WebView2EnvironmentOptions.h(194,3): warning C4458: declaration of 'value' hides class member [C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj]
+C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\packages\Microsoft.Web.WebView2\build\native\include\WebView2EnvironmentOptions.h(194,1): warning C4458: declaration of 'value' hides class member [C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj]
+C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\packages\Microsoft.Web.WebView2\build\native\include\WebView2EnvironmentOptions.h(193,3): warning C4458: declaration of 'value' hides class member [C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj]
+C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\packages\Microsoft.Web.WebView2\build\native\include\WebView2EnvironmentOptions.h(193,1): warning C4458: declaration of 'value' hides class member [C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj]
+C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\packages\Microsoft.Web.WebView2\build\native\include\WebView2EnvironmentOptions.h(194,3): warning C4458: declaration of 'value' hides class member [C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj]
+C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\packages\Microsoft.Web.WebView2\build\native\include\WebView2EnvironmentOptions.h(194,1): warning C4458: declaration of 'value' hides class member [C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj]
+C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\packages\Microsoft.Web.WebView2\build\native\include\WebView2EnvironmentOptions.h(193,3): warning C4458: declaration of 'value' hides class member [C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj]
+C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\packages\Microsoft.Web.WebView2\build\native\include\WebView2EnvironmentOptions.h(193,1): warning C4458: declaration of 'value' hides class member [C:\Users\rohan\Downloads\airtouch-space\flutter\build\windows\x64\plugins\flutter_inappwebview_windows\flutter_inappwebview_windows_plugin.vcxproj]
+Building Windows application...                                   210.3s
+√ Built build\windows\x64\runner\Release\airtouch_desktop.exe

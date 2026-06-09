@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+dist/
+build/
+flutter/build/
+flutter/.dart_tool/
+flutter/.packages
+flutter/.flutter-plugins
+flutter/.flutter-plugins-dependencies
+flutter/.pub-cache/
+
+# Environment and Secrets
+.env
+.env.*
+*.pem
+*.key
+*.secret
+*.credentials
+
+# IDE and OS specific files
+.vscode/
+.idea/
+.claude/
+.sixth/
+.DS_Store
+Thumbs.db
+*.exe
+*.dll
+
+# Debug and Logs
+*.log
+*.log.*
+debug.log
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Temporary and Cache
+temp/
+tmp/
+*.tmp
+*.cache
+*.swp
+*.swo
+
+# Personal/Miscellaneous
+*.docx
+*.pdf
+*.zip
+*.rar
+*.jpg
+*.jpeg
+*.png
+*.mp3
+*.mp4
+metadata.json

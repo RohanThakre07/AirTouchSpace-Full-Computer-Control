@@ -1,0 +1,40 @@
+name: airtouch_desktop
+description: "AirTouch Space — hands-free PC control, packaged as a desktop app."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Embedded web UI hosting the MediaPipe hand tracker
+  # Out-of-process communication with the Python bridge
+  web_socket_channel: ^3.0.1
+
+  # Spawn / manage the Python bridge child process
+  process: ^5.0.3
+
+  # File system paths and per-user temp dir
+  path_provider: ^2.1.5
+  path: ^1.9.0
+
+  # Cross-platform info & user config persistence
+  shared_preferences: ^2.3.3
+  platform: ^3.1.6
+  flutter_inappwebview: ^6.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/web/
+    - python_runtime/
